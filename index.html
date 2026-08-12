@@ -1,0 +1,432 @@
+Ovais Old Clothes — Complete Website
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ovais Old Clothes</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #111827;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 15px;
+    }
+
+    .hero {
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, #111827, #374151);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 19px;
+      margin-bottom: 25px;
+      color: #e5e7eb;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 24px;
+      background: #22c55e;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    .tools {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tools input,
+    .tools select {
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      min-width: 220px;
+      background: white;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background: #eee;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .price {
+      color: #16a34a;
+      font-size: 21px;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .condition {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .about {
+      background: white;
+      padding: 35px;
+      border-radius: 12px;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    .contact {
+      text-align: center;
+      background: #111827;
+      color: white;
+      padding: 45px 20px;
+      margin-top: 50px;
+    }
+
+    .contact h2 {
+      margin-bottom: 12px;
+    }
+
+    .contact p {
+      margin-bottom: 22px;
+      color: #d1d5db;
+    }
+
+    footer {
+      background: #030712;
+      color: #aaa;
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 15px 5%;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .products {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .card img {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🛍️ Ovais Old Clothes</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div>
+      <h1>Ovais Old Clothes</h1>
+      <p>Achhe condition ke affordable pre-loved kapde 👕</p>
+      <a href="#shop" class="btn">Shop Now</a>
+    </div>
+  </section>
+
+  <section class="container" id="shop">
+
+    <h2 class="section-title">Our Clothes 👕</h2>
+
+    <div class="tools">
+      <input
+        type="text"
+        id="search"
+        placeholder="Kapde search karein..."
+        onkeyup="filterProducts()"
+      >
+
+      <select id="category" onchange="filterProducts()">
+        <option value="all">All Categories</option>
+        <option value="shirt">Shirts</option>
+        <option value="tshirt">T-Shirts</option>
+        <option value="jacket">Jackets</option>
+        <option value="jeans">Jeans</option>
+      </select>
+    </div>
+
+    <div class="products" id="products">
+
+      <div class="card" data-category="shirt">
+        <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h3>Classic Shirt</h3>
+          <p class="condition">Good Condition</p>
+          <div class="price">₹299</div>
+          <button class="btn" onclick="buyNow('Classic Shirt', 299)">
+            Buy Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-category="tshirt">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h3>Premium T-Shirt</h3>
+          <p class="condition">Very Good Condition</p>
+          <div class="price">₹199</div>
+          <button class="btn" onclick="buyNow('Premium T-Shirt', 199)">
+            Buy Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-category="jacket">
+        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h3>Winter Jacket</h3>
+          <p class="condition">Excellent Condition</p>
+          <div class="price">₹699</div>
+          <button class="btn" onclick="buyNow('Winter Jacket', 699)">
+            Buy Now
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-category="jeans">
+        <img src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80">
+        <div class="card-content">
+          <h3>Blue Jeans</h3>
+          <p class="condition">Good Condition</p>
+          <div class="price">₹399</div>
+          <button class="btn" onclick="buyNow('Blue Jeans', 399)">
+            Buy Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="container" id="about">
+
+    <h2 class="section-title">About Us</h2>
+
+    <div class="about">
+      <p>
+        Welcome to <strong>Ovais Old Clothes</strong> 🛍️
+      </p>
+
+      <p>
+        Yahan aapko affordable aur achhi condition ke
+        pre-loved kapde milte hain.
+        Har item ko list karne se pehle condition check ki jaati hai.
+      </p>
+    </div>
+
+  </section>
+
+  <section class="contact" id="contact">
+
+    <h2>Order ya Enquiry? 📱</h2>
+
+    <p>WhatsApp par directly message karein.</p>
+
+    <!-- APNA WHATSAPP NUMBER YAHAN LIKHEIN -->
+    <a
+      class="btn"
+      href="https://wa.me/919876543210?text=Hello%20Ovais%20Old%20Clothes%2C%20mujhe%20kapde%20ke%20baare%20mein%20poochna%20hai."
+      target="_blank"
+    >
+      WhatsApp Us
+    </a>
+
+  </section>
+
+  <footer>
+    © 2026 Ovais Old Clothes — All Rights Reserved
+  </footer>
+
+
+  <script>
+
+    function filterProducts() {
+
+      const search =
+        document.getElementById("search").value.toLowerCase();
+
+      const category =
+        document.getElementById("category").value;
+
+      const products =
+        document.querySelectorAll(".card");
+
+      products.forEach(function(product) {
+
+        const name =
+          product.querySelector("h3").innerText.toLowerCase();
+
+        const productCategory =
+          product.getAttribute("data-category");
+
+        const matchesSearch =
+          name.includes(search);
+
+        const matchesCategory =
+          category === "all" ||
+          productCategory === category;
+
+        if (matchesSearch && matchesCategory) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+
+      });
+
+    }
+
+
+    function buyNow(productName, price) {
+
+      const phone = "919876543210";
+
+      const message =
+        "Hello Ovais Old Clothes!%0A%0A" +
+        "Mujhe ye item chahiye:%0A" +
+        productName +
+        "%0A%0APrice: ₹" +
+        price +
+        "%0A%0AKya ye available hai?";
+
+      window.open(
+        "https://wa.me/" + phone + "?text=" + message,
+        "_blank"
+      );
+
+    }
+
+  </script>
+
+</body>
+</html>
+
+⚙️ Important
+
+Code mein "919876543210" ko apne WhatsApp number se replace karna hai.
+
+Example: agar number "+91 98765 43210" hai, to code mein:
+
+"919876543210"
+
+likhna hai — + ya spaces nahi.
+
+Website ko aur professional banane ke liye next version mein Admin Panel + apne kapdon ki photos upload + price add/remove + online order system bhi add kiya ja sakta hai.
